@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "LeetCode Problem Rating",
+  "version": "1.0",
+  "description": "Show LeetCode problem ratings and search them easily",
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png", 
+    "128": "icon.png"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://zerotrac.github.io/*",
+    "https://leetcode.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "index.html",
+    "default_title": "LeetCode Ratings",
+    "default_icon": {
+      "16": "icon.png",
+      "48": "icon.png",
+      "128": "icon.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://leetcode.com/problems/*"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ]
+}
